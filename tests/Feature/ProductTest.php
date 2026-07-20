@@ -3,7 +3,7 @@
 use App\Models\Product;
 
 it('can list all products', function () {
-    $products = Product::factory()->count(3)->create();
+    Product::factory()->count(3)->create();
 
     $response = $this->getJson('/api/products');
 
