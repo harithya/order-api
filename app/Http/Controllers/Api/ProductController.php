@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductRequest;
 use App\Http\Services\ProductService;
-use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -27,15 +27,15 @@ class ProductController extends Controller
         return response()->json($product);
     }
 
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
-        $product = $this->productService->create($request->all());
+        $product = $this->productService->create($request->validated());
         return response()->json($product, 201);
     }
 
-    public function update(Request $request, string $id)
+    public function update(ProductRequest $request, string $id)
     {
-        $product = $this->productService->update($id, $request->all());
+        $product = $this->productService->update($id, $request->validated());
         return response()->json($product);
     }
 
